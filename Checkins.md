@@ -1,4 +1,4 @@
-# Locations
+# Checkins
 
 #### Doshii.Checkins.retrieveAll
 Get checkin details
