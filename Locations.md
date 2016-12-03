@@ -13,7 +13,7 @@ Doshii.Locations.retrieveAll()
   })
 ```
 
-#### Doshii.Locations.retrieveAll
+#### Doshii.Locations.retrieveMenu
 Get Menu for Location
 
 ```js
