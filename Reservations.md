@@ -90,10 +90,28 @@ Doshii.Reservations.update({
 Deletes a Reservation for a Location.
 
 ```js
-// DELETE /partner/v3/reservations/:id
+// DELETE /partner/v3/bookings/:id
 Doshii.Reservations.remove({
   doshiiLocationId: 'YOUR_LOCATION_ID', // Required
   reservationId: 'RESERVATION_ID', // Required
+}).then((result) => {
+  // Do awesome stuff here
+  })
+  .catch((err) => {
+  // Manage any errors here
+  })
+```
+
+#### Doshii.Reservations.create
+Creates a checkin based on the booking info which can be overridden
+
+```js
+// POST /partner/v3/bookings/:id/checkin
+Doshii.Reservations.createCheckin({
+  doshiiLocationId: 'YOUR_LOCATION_ID', // Required
+  reservationId: 'RESERVATION_ID', // Required
+  tableNames: ['Table 1'],
+  covers: '4'
 }).then((result) => {
   // Do awesome stuff here
   })
