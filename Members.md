@@ -21,7 +21,8 @@ Get a single organisation member including the app's member if exists.
 ```js
 // GET /partner/v3/members/:id
 Doshii.Members.retrieveOne({
-  doshiiOrganisationId: 'YOUR_ORGANISATION_ID' // Required
+  doshiiOrganisationId: 'YOUR_ORGANISATION_ID', // Required
+  memberId: 'MEMBER_ID' // Required
 }).then((result) => {
   // Do awesome stuff here
   })
