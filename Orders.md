@@ -103,8 +103,7 @@ Create an Order at a Location. Orders can be for a future time and/or paid.
 Doshii.Orders.createTransaction({
   doshiiLocationId: 'YOUR_LOCATION_ID', // Required
   orderId: 'ORDER_ID', // Required
-  amount: 1000, // Required
-  status: 'pending',
+  amount: 1000 // Required
 }).then((result) => {
   // Do awesome stuff here
   })
