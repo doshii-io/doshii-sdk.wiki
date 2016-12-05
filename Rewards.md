@@ -1,4 +1,4 @@
-# Locations
+# Rewards
 
 #### Doshii.Rewards.retrieveAll
 Get all available Rewards for a Member

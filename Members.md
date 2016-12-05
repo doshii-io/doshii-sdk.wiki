@@ -1,4 +1,4 @@
-# Locations
+# Members
 
 #### Doshii.Members.retrieveAll
 Get all the members for an organisation including app's members if exists.

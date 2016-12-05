@@ -1,4 +1,4 @@
-# Locations
+# Reservations
 
 #### Doshii.Reservations.retrieveAll
 

@@ -1,4 +1,4 @@
-Welcome to the Doshii SDK wiki
+Welcome to the NodeJS Doshii Partner SDK wiki
 
 The purpose of this document is to give a rundown of all the methods available in this SDK.
 

@@ -1,4 +1,4 @@
-# Locations
+# Tables
 
 #### Doshii.Tables.retrieveAll
 

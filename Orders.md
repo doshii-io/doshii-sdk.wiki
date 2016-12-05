@@ -1,4 +1,4 @@
-# Locations
+# Orders
 
 #### Doshii.Orders.retrieveAll
 
