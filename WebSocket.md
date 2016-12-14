@@ -6,31 +6,15 @@ const Doshii = require('./lib/doshii.js')()
 const DoshiiSocket = Doshii.WebSocket()
 ```
 
-After connecting and hearing the 'open' event, we need to send heartbeats
-```js
-DoshiiSocket.on('open', () => {
-  console.log('Connection to the Doshii WebSocket established')
-  function heartbeat () {
-    let timestamp = Date.now()
-    console.log(`primus::ping::${timestamp}`)
-    DoshiiSocket.send(`"primus::ping::${timestamp}"`)
-  }
-  heartbeat()
-  setInterval(heartbeat, 15000)
-})
-```
+After establishing a connection, this library will automatically ping the server every 15 seconds in order to keep the connection alive.
+
 Listen for general messages, this is where the server pong's your ping.
 ```js
-DoshiiSocket.addEventListener('message', (event) => {
-  console.log('message')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('message', (data) => {
+  console.log('message', data)
 })
 ```
-It's important to also listen for errors, you could `throw` here too I suppose
+It's important to also listen for errors, you could `throw` here or handle in your own custom way
 ```js
 DoshiiSocket.on('error', (error) => {
   console.log(error)
@@ -38,138 +22,63 @@ DoshiiSocket.on('error', (error) => {
 ```
 The rest of the events are pretty self explanatory
 ```js
-DoshiiSocket.addEventListener('order_updated', (event) => {
-  console.log('order_updated')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('order_updated', (data) => {
+  console.log('order_updated', data)
 })
 
-DoshiiSocket.addEventListener('transaction_created', (event) => {
-  console.log('transaction_created')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('transaction_created', (data) => {
+  console.log('transaction_created', data)
 })
 
-DoshiiSocket.addEventListener('transaction_updated', (event) => {
-  console.log('transaction_updated')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('transaction_updated', (data) => {
+  console.log('transaction_updated', data)
 })
 
-DoshiiSocket.addEventListener('menu_updated', (event) => {
-  console.log('menu_updated')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('menu_updated', (data) => {
+  console.log('menu_updated', data)
 })
 
-DoshiiSocket.addEventListener('member_created', (event) => {
-  console.log('member_created')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('member_created', (data) => {
+  console.log('member_created', data)
 })
 
-DoshiiSocket.addEventListener('member_updated', (event) => {
-  console.log('member_created')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('member_updated', (data) => {
+  console.log('member_created', data)
 })
 
-DoshiiSocket.addEventListener('checkin_created', (event) => {
-  console.log('checkin_created')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('checkin_created', (data) => {
+  console.log('checkin_created', data)
 })
 
-DoshiiSocket.addEventListener('checkin_updated', (event) => {
-  console.log('checkin_updated')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('checkin_updated', (data) => {
+  console.log('checkin_updated', data)
 })
 
-DoshiiSocket.addEventListener('checkin_deleted', (event) => {
-  console.log('checkin_deleted')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('checkin_deleted', (data) => {
+  console.log('checkin_deleted', data)
 })
 
-DoshiiSocket.addEventListener('table_created', (event) => {
-  console.log('table_created')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('table_created', (data) => {
+  console.log('table_created', data)
 })
 
-DoshiiSocket.addEventListener('table_updated', (event) => {
-  console.log('table_updated')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('table_updated', (data) => {
+  console.log('table_updated', data)
 })
 
-DoshiiSocket.addEventListener('table_bulk_updated', (event) => {
-  console.log('table_bulk_updated')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('table_bulk_updated', (data) => {
+  console.log('table_bulk_updated', data)
 })
 
-DoshiiSocket.addEventListener('table_deleted', (event) => {
-  console.log('table_deleted')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('table_deleted', (data) => {
+  console.log('table_deleted', data)
 })
 
-DoshiiSocket.addEventListener('reward_redemption', (event) => {
-  console.log('reward_redemption')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('reward_redemption', (data) => {
+  console.log('reward_redemption', data)
 })
 
-DoshiiSocket.addEventListener('points_redemption', (event) => {
-  console.log('points_redemption')
-  if (!event) return
-  event = JSON.parse(event.data)
-  console.log(event)
-  if (!event.emit) return
-  console.log(event.emit)
+DoshiiSocket.on('points_redemption', (data) => {
+  console.log('points_redemption', data)
 })
 ```
