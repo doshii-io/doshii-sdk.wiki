@@ -2,7 +2,12 @@
 
 Initialize the library and the socket connection
 ```js
-const Doshii = require('./lib/doshii.js')()
+const Doshii = require('doshii-sdk')({
+  clientId: 'YOUR_DOSHII_CLIENT_ID',
+  clientSecret: 'YOUR_DOSHII_CLIENT_SECRET',
+  env: 'sandbox',
+  version: 'v3'
+})
 const DoshiiSocket = Doshii.WebSocket()
 ```
 
